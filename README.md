@@ -1,21 +1,76 @@
-# Universal AI Skills
+# Universal AI Skills (40 Model-Agnostic Skills)
 
-Model-agnostic agent skills and baseline rules designed to make **any AI coding model** (Gemini, Claude, GPT/Codex, Cursor, OpenCode, or local LLMs) more reliable, grounded, and disciplined.
+A zero-fluff collection of **40 agent skills** designed to fix the real failure modes of AI coding models — context loss, hallucinated symbols, edit-fail loops, silent async/data bugs, OS shell mistakes, unverified "done" claims, and sloppy diffs — across **Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs**.
 
-## Included Skills (10)
+---
 
-| Skill | What It Solves | Path |
+## Skills Catalog (40)
+
+### 1. Memory, Context & Anti-Hallucination (7)
+| Skill | What It Solves | File |
 | :--- | :--- | :--- |
-| **`grounding-verify`** | Prevents hallucinated file paths, invented symbol names, guessed API flags, and fabricated outputs | [SKILL.md](.agents/skills/grounding-verify/SKILL.md) |
-| **`repo-navigator`** | Helps models (especially smaller-context or local models) map unfamiliar codebases cheaply via manifest-first and search-before-read workflows | [SKILL.md](.agents/skills/repo-navigator/SKILL.md) |
-| **`surgical-debug`** | Replaces shotgun edits with reproduce → trace backward → 2-strike rule → root-cause fix → regression test | [SKILL.md](.agents/skills/surgical-debug/SKILL.md) |
-| **`clean-code-guard`** | Prevents AI slop: over-engineering, duplicated logic, silent `catch`/`except` swallowing, dead code, and leaked secrets | [SKILL.md](.agents/skills/clean-code-guard/SKILL.md) |
-| **`test-author`** | Teaches models to write deterministic, behavior-focused tests covering boundaries and failure paths instead of tautological mocks | [SKILL.md](.agents/skills/test-author/SKILL.md) |
-| **`api-contract-sync`** | Prevents frontend/backend/CLI/schema drift by keeping producers, consumers, env vars, and types aligned | [SKILL.md](.agents/skills/api-contract-sync/SKILL.md) |
-| **`security-audit`** | Pre-ship security audit covering secrets, SQL/command/XSS injection, path traversal, authz, SSRF, and dependency audits | [SKILL.md](.agents/skills/security-audit/SKILL.md) |
-| **`safe-git-workflow`** | Prevents destructive git commands, leaked `.env`/secrets in commits, and mixed/messy history | [SKILL.md](.agents/skills/safe-git-workflow/SKILL.md) |
-| **`done-gate`** | Enforces running real syntax, typecheck, test, lint, and smoke checks **after** the final edit with an observed evidence table | [SKILL.md](.agents/skills/done-gate/SKILL.md) |
-| **`model-handoff`** | Enables clean session handoffs via `.agents/HANDOFF.md` so work moves across different AI models without losing state or repeating dead ends | [SKILL.md](.agents/skills/model-handoff/SKILL.md) |
+| `grounding-verify` | Prevents fabricated paths, guessed symbols, and unverified outputs | [SKILL.md](.agents/skills/grounding-verify/SKILL.md) |
+| `context-anchor` | Re-anchors goals and hard constraints after long outputs or compaction | [SKILL.md](.agents/skills/context-anchor/SKILL.md) |
+| `scratchpad-checkpoint` | Persists structured working memory to `.agents/SCRATCHPAD.md` | [SKILL.md](.agents/skills/scratchpad-checkpoint/SKILL.md) |
+| `decision-log` | Logs architecture choices and rejected options in `.agents/DECISIONS.md` | [SKILL.md](.agents/skills/decision-log/SKILL.md) |
+| `token-budget-trim` | Slices reads and filters noisy command logs to keep context sharp | [SKILL.md](.agents/skills/token-budget-trim/SKILL.md) |
+| `loop-breaker` | Breaks edit-fail thrashing after 2 failed attempts and resets assumptions | [SKILL.md](.agents/skills/loop-breaker/SKILL.md) |
+| `model-handoff` | Creates `.agents/HANDOFF.md` for seamless handoffs across AI models | [SKILL.md](.agents/skills/model-handoff/SKILL.md) |
+
+### 2. Planning, Analysis & Edge Cases (6)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `repo-navigator` | Maps unfamiliar codebases cheaply with manifest-first + search-before-read | [SKILL.md](.agents/skills/repo-navigator/SKILL.md) |
+| `ambiguity-resolver` | Flags risky hidden assumptions before writing code | [SKILL.md](.agents/skills/ambiguity-resolver/SKILL.md) |
+| `spec-before-code` | Locks inputs, invariants, and acceptance tests before multi-file edits | [SKILL.md](.agents/skills/spec-before-code/SKILL.md) |
+| `impact-blast-radius` | Maps every caller, config, and test before modifying shared interfaces | [SKILL.md](.agents/skills/impact-blast-radius/SKILL.md) |
+| `edge-case-matrix` | Checks null/empty, bounds, Unicode, timezones, and partial failures | [SKILL.md](.agents/skills/edge-case-matrix/SKILL.md) |
+| `backwards-compat-guard` | Evolves APIs, CLI flags, and configs without breaking existing callers | [SKILL.md](.agents/skills/backwards-compat-guard/SKILL.md) |
+
+### 3. Shell, Config & Dependencies (5)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `cross-platform-shell` | Handles Windows PowerShell 5.1 vs POSIX bash, paths, and UTF-8 safely | [SKILL.md](.agents/skills/cross-platform-shell/SKILL.md) |
+| `dry-run-first` | Previews destructive or bulk changes with `--dry-run` / counts first | [SKILL.md](.agents/skills/dry-run-first/SKILL.md) |
+| `error-message-decoder` | Traces wrapped/cascading compiler and runtime errors to the earliest root cause | [SKILL.md](.agents/skills/error-message-decoder/SKILL.md) |
+| `dependency-hygiene` | Prevents hallucinated packages, bloat, and version/lockfile conflicts | [SKILL.md](.agents/skills/dependency-hygiene/SKILL.md) |
+| `env-config-parity` | Syncs `.env.example`, startup validation, typed env parsing, and secret safety | [SKILL.md](.agents/skills/env-config-parity/SKILL.md) |
+
+### 4. Data, Async & Reliability (5)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `concurrency-race-guard` | Catches unawaited async work, check-then-act races, stale closures, deadlocks | [SKILL.md](.agents/skills/concurrency-race-guard/SKILL.md) |
+| `retry-idempotency` | Adds timeouts, bounded retries, and idempotent side effects | [SKILL.md](.agents/skills/retry-idempotency/SKILL.md) |
+| `schema-migration-safe` | Uses safe additive expand-and-contract migrations with rollback paths | [SKILL.md](.agents/skills/schema-migration-safe/SKILL.md) |
+| `resource-leak-guard` | Prevents leaked file handles, DB connections, timers, and zombie processes | [SKILL.md](.agents/skills/resource-leak-guard/SKILL.md) |
+| `encoding-serialization` | Prevents UTF-8/BOM, CSV escaping, JSON edge cases, and float-money bugs | [SKILL.md](.agents/skills/encoding-serialization/SKILL.md) |
+
+### 5. Code Quality, Refactoring & Docs (6)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `clean-code-guard` | Stops over-engineering, duplicate logic, silent catches, and dead code | [SKILL.md](.agents/skills/clean-code-guard/SKILL.md) |
+| `refactor-invariants` | Preserves behavior during refactors via baselines and small reversible steps | [SKILL.md](.agents/skills/refactor-invariants/SKILL.md) |
+| `performance-bottleneck-hunt` | Measures hotspots first and fixes $O(n^2)$, N+1, and unbounded memory | [SKILL.md](.agents/skills/performance-bottleneck-hunt/SKILL.md) |
+| `observability-logging` | Adds structured, contextual, secret-free logs without loop spam | [SKILL.md](.agents/skills/observability-logging/SKILL.md) |
+| `cli-ux-polish` | Designs clean CLIs with `--help`, exit codes, stdout/stderr split, `--json` | [SKILL.md](.agents/skills/cli-ux-polish/SKILL.md) |
+| `docs-sync` | Keeps README, docstrings, and usage examples synced to real code | [SKILL.md](.agents/skills/docs-sync/SKILL.md) |
+
+### 6. Debugging, Security, Testing & Verification (11)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `surgical-debug` | Reproduce → trace backward → root-cause fix → regression test | [SKILL.md](.agents/skills/surgical-debug/SKILL.md) |
+| `test-author` | Writes deterministic tests for real behavior and boundaries | [SKILL.md](.agents/skills/test-author/SKILL.md) |
+| `flaky-test-triage` | Fixes shared state, timer, port, and ordering flakiness permanently | [SKILL.md](.agents/skills/flaky-test-triage/SKILL.md) |
+| `api-contract-sync` | Aligns backend, frontend, DB schemas, CLI flags, and types atomically | [SKILL.md](.agents/skills/api-contract-sync/SKILL.md) |
+| `security-audit` | Audits secrets, SQL/shell/XSS injection, path traversal, authz, SSRF | [SKILL.md](.agents/skills/security-audit/SKILL.md) |
+| `safe-git-workflow` | Prevents destructive git resets/pushes and committed secrets | [SKILL.md](.agents/skills/safe-git-workflow/SKILL.md) |
+| `adversarial-self-review` | Actively tries to break your own changes before reporting done | [SKILL.md](.agents/skills/adversarial-self-review/SKILL.md) |
+| `diff-hygiene-check` | Inspects `git diff` / `git status` for debug noise and out-of-scope edits | [SKILL.md](.agents/skills/diff-hygiene-check/SKILL.md) |
+| `done-gate` | Requires post-edit verification and an observed evidence table | [SKILL.md](.agents/skills/done-gate/SKILL.md) |
+| `subagent-orchestrator` | Delegates isolated scopes to parallel agents and verifies returned work | [SKILL.md](.agents/skills/subagent-orchestrator/SKILL.md) |
+| `incident-rollback-plan` | Captures baselines and exact rollback steps before risky changes | [SKILL.md](.agents/skills/incident-rollback-plan/SKILL.md) |
+
+---
 
 ## Quick Install
 
@@ -41,7 +96,7 @@ Clone this repository, then run:
 .\scripts\install.ps1 -GlobalAntigravity
 ```
 
-This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can use the skills automatically.
+This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 40 skills automatically.
 
 ### Option 3: Use with Claude Code, Codex, Cursor, OpenCode, or Local LLMs
 
