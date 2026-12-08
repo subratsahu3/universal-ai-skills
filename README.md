@@ -74,7 +74,25 @@ A zero-fluff collection of **40 agent skills** designed to fix the real failure 
 
 ## Quick Install
 
-### Option 1: Install into any project (recommended)
+### Option 1: Install via GitHub Packages CLI (npm / npx)
+
+Configure GitHub Packages for `@subratsahu3` once (or pass `--registry=https://npm.pkg.github.com`):
+
+```bash
+npm install -g @subratsahu3/universal-ai-skills --registry=https://npm.pkg.github.com
+universal-ai-skills init . --claude
+```
+
+Available CLI commands:
+- `universal-ai-skills list` — List all 40 skills
+- `universal-ai-skills init [dir] [--claude] [--dry-run]` — Copy `.agents/skills` and `AGENTS.md` into a project
+- `universal-ai-skills global-antigravity` — Register skills globally in `~/.gemini/config/skills.json`
+
+### Option 2: Download from GitHub Releases
+
+Download `universal-ai-skills-v1.0.0.zip` or `universal-ai-skills-v1.0.0.tar.gz` from [Releases](https://github.com/subratsahu3/universal-ai-skills/releases) and extract into your repository root.
+
+### Option 3: Install from git clone
 
 **Windows (PowerShell):**
 ```powershell
@@ -88,7 +106,7 @@ git clone https://github.com/subratsahu3/universal-ai-skills.git
 ./universal-ai-skills/scripts/install.sh /path/to/your-project
 ```
 
-### Option 2: Register globally in Antigravity
+### Option 4: Register globally in Antigravity
 
 Clone this repository, then run:
 
@@ -98,7 +116,7 @@ Clone this repository, then run:
 
 This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 40 skills automatically.
 
-### Option 3: Use with Claude Code, Codex, Cursor, OpenCode, or Local LLMs
+### Option 5: Use with Claude Code, Codex, Cursor, OpenCode, or Local LLMs
 
 - **Codex / OpenCode / Cursor / Antigravity**: Uses `.agents/skills/*/SKILL.md` and `AGENTS.md` automatically.
 - **Claude Code**: Copy `CLAUDE.md` + `AGENTS.md` + `.agents/skills/` (or pass `-IncludeClaude` to the install scripts to mirror into `.claude/skills/`).
