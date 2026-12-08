@@ -1,0 +1,22 @@
+# Universal AI Agent Instructions
+
+These rules and skills are model-agnostic and work across Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs.
+
+## Universal Skills (`.agents/skills/`)
+
+Load and follow the matching skill before acting:
+
+| Skill | When To Use | Path |
+| :--- | :--- | :--- |
+| `grounding-verify` | Before editing files, citing symbols/paths, using APIs, or reporting results | `.agents/skills/grounding-verify/SKILL.md` |
+| `done-gate` | Before claiming any coding, debugging, or config task is finished | `.agents/skills/done-gate/SKILL.md` |
+| `model-handoff` | When resuming work, switching AI models, pausing, or ending a milestone | `.agents/skills/model-handoff/SKILL.md` |
+| `surgical-debug` | Whenever diagnosing errors, failing tests, crashes, or regressions | `.agents/skills/surgical-debug/SKILL.md` |
+| `repo-navigator` | Before planning or editing an unfamiliar repository | `.agents/skills/repo-navigator/SKILL.md` |
+| `clean-code-guard` | When writing, refactoring, or reviewing code | `.agents/skills/clean-code-guard/SKILL.md` |
+
+## Baseline Rules
+
+1. **Ground Everything**: Only cite file paths, symbols, commands, and outputs directly observed in the current session.
+2. **Verify After Final Edit**: Run real checks (syntax, typecheck, tests, smoke run) after the last edit before reporting completion.
+3. **Minimalism**: Keep diffs surgical and preserve unrelated behavior, comments, and formatting.
