@@ -2,16 +2,20 @@
 
 Model-agnostic agent skills and baseline rules designed to make **any AI coding model** (Gemini, Claude, GPT/Codex, Cursor, OpenCode, or local LLMs) more reliable, grounded, and disciplined.
 
-## Included Skills
+## Included Skills (10)
 
 | Skill | What It Solves | Path |
 | :--- | :--- | :--- |
 | **`grounding-verify`** | Prevents hallucinated file paths, invented symbol names, guessed API flags, and fabricated outputs | [SKILL.md](.agents/skills/grounding-verify/SKILL.md) |
+| **`repo-navigator`** | Helps models (especially smaller-context or local models) map unfamiliar codebases cheaply via manifest-first and search-before-read workflows | [SKILL.md](.agents/skills/repo-navigator/SKILL.md) |
+| **`surgical-debug`** | Replaces shotgun edits with reproduce → trace backward → 2-strike rule → root-cause fix → regression test | [SKILL.md](.agents/skills/surgical-debug/SKILL.md) |
+| **`clean-code-guard`** | Prevents AI slop: over-engineering, duplicated logic, silent `catch`/`except` swallowing, dead code, and leaked secrets | [SKILL.md](.agents/skills/clean-code-guard/SKILL.md) |
+| **`test-author`** | Teaches models to write deterministic, behavior-focused tests covering boundaries and failure paths instead of tautological mocks | [SKILL.md](.agents/skills/test-author/SKILL.md) |
+| **`api-contract-sync`** | Prevents frontend/backend/CLI/schema drift by keeping producers, consumers, env vars, and types aligned | [SKILL.md](.agents/skills/api-contract-sync/SKILL.md) |
+| **`security-audit`** | Pre-ship security audit covering secrets, SQL/command/XSS injection, path traversal, authz, SSRF, and dependency audits | [SKILL.md](.agents/skills/security-audit/SKILL.md) |
+| **`safe-git-workflow`** | Prevents destructive git commands, leaked `.env`/secrets in commits, and mixed/messy history | [SKILL.md](.agents/skills/safe-git-workflow/SKILL.md) |
 | **`done-gate`** | Enforces running real syntax, typecheck, test, lint, and smoke checks **after** the final edit with an observed evidence table | [SKILL.md](.agents/skills/done-gate/SKILL.md) |
 | **`model-handoff`** | Enables clean session handoffs via `.agents/HANDOFF.md` so work moves across different AI models without losing state or repeating dead ends | [SKILL.md](.agents/skills/model-handoff/SKILL.md) |
-| **`surgical-debug`** | Replaces shotgun edits with reproduce → trace backward → 2-strike rule → root-cause fix → regression test | [SKILL.md](.agents/skills/surgical-debug/SKILL.md) |
-| **`repo-navigator`** | Helps models (especially smaller-context or local models) map unfamiliar codebases cheaply via manifest-first and search-before-read workflows | [SKILL.md](.agents/skills/repo-navigator/SKILL.md) |
-| **`clean-code-guard`** | Prevents AI slop: over-engineering, duplicated logic, silent `catch`/`except` swallowing, dead code, and leaked secrets | [SKILL.md](.agents/skills/clean-code-guard/SKILL.md) |
 
 ## Quick Install
 

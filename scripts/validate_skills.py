@@ -13,12 +13,16 @@ RULE_FILES = [
     REPO_ROOT / "CLAUDE.md",
 ]
 EXPECTED_SKILLS = {
+    "api-contract-sync",
     "clean-code-guard",
     "done-gate",
     "grounding-verify",
     "model-handoff",
     "repo-navigator",
+    "safe-git-workflow",
+    "security-audit",
     "surgical-debug",
+    "test-author",
 }
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n(.*)$", re.S)
