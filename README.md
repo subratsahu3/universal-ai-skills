@@ -1,10 +1,10 @@
-# Universal AI Skills (40 Model-Agnostic Skills)
+# Universal AI Skills (64 Model-Agnostic Skills)
 
-A zero-fluff collection of **40 agent skills** designed to fix the real failure modes of AI coding models — context loss, hallucinated symbols, edit-fail loops, silent async/data bugs, OS shell mistakes, unverified "done" claims, and sloppy diffs — across **Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs**.
+A zero-fluff collection of **64 agent skills** designed both to fix the real failure modes of AI coding models (memory/context loss, hallucinated symbols, edit-fail loops, OS shell mistakes, unverified "done" claims) **and** to guide engineers building production AI systems (prompts, structured outputs, agents, RAG, evals, fine-tuning, security, and inference). Works across **Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs**.
 
 ---
 
-## Skills Catalog (40)
+## Skills Catalog (64)
 
 ### 1. Memory, Context & Anti-Hallucination (7)
 | Skill | What It Solves | File |
@@ -50,7 +50,7 @@ A zero-fluff collection of **40 agent skills** designed to fix the real failure 
 | :--- | :--- | :--- |
 | `clean-code-guard` | Stops over-engineering, duplicate logic, silent catches, and dead code | [SKILL.md](.agents/skills/clean-code-guard/SKILL.md) |
 | `refactor-invariants` | Preserves behavior during refactors via baselines and small reversible steps | [SKILL.md](.agents/skills/refactor-invariants/SKILL.md) |
-| `performance-bottleneck-hunt` | Measures hotspots first and fixes $O(n^2)$, N+1, and unbounded memory | [SKILL.md](.agents/skills/performance-bottleneck-hunt/SKILL.md) |
+| `performance-bottleneck-hunt` | Measures hotspots first and fixes O(n²), N+1, and unbounded memory | [SKILL.md](.agents/skills/performance-bottleneck-hunt/SKILL.md) |
 | `observability-logging` | Adds structured, contextual, secret-free logs without loop spam | [SKILL.md](.agents/skills/observability-logging/SKILL.md) |
 | `cli-ux-polish` | Designs clean CLIs with `--help`, exit codes, stdout/stderr split, `--json` | [SKILL.md](.agents/skills/cli-ux-polish/SKILL.md) |
 | `docs-sync` | Keeps README, docstrings, and usage examples synced to real code | [SKILL.md](.agents/skills/docs-sync/SKILL.md) |
@@ -70,6 +70,34 @@ A zero-fluff collection of **40 agent skills** designed to fix the real failure 
 | `subagent-orchestrator` | Delegates isolated scopes to parallel agents and verifies returned work | [SKILL.md](.agents/skills/subagent-orchestrator/SKILL.md) |
 | `incident-rollback-plan` | Captures baselines and exact rollback steps before risky changes | [SKILL.md](.agents/skills/incident-rollback-plan/SKILL.md) |
 
+### 7. AI Engineering, Agents, RAG, Evals & Inference (24)
+| Skill | What It Solves | File |
+| :--- | :--- | :--- |
+| `prompt-contract-design` | Versioned prompt templates with delimiters, abstention rules, and eval pairing | [SKILL.md](.agents/skills/prompt-contract-design/SKILL.md) |
+| `structured-output-guard` | Native JSON schemas, runtime validation, and bounded repair retries | [SKILL.md](.agents/skills/structured-output-guard/SKILL.md) |
+| `model-routing-fallback` | Capability-tiered routing, thin provider adapters, and circuit-breaker fallbacks | [SKILL.md](.agents/skills/model-routing-fallback/SKILL.md) |
+| `context-window-packing` | Token-budget packing without mid-JSON or orphaned tool-call truncation | [SKILL.md](.agents/skills/context-window-packing/SKILL.md) |
+| `tool-calling-schema` | Single-purpose agent tools with strict enums and self-correcting error payloads | [SKILL.md](.agents/skills/tool-calling-schema/SKILL.md) |
+| `agent-loop-safety` | Max step/token/cost caps, cycle detection, and explicit terminal states | [SKILL.md](.agents/skills/agent-loop-safety/SKILL.md) |
+| `agent-memory-tiers` | Working, episodic, semantic, and procedural memory with tenant isolation & TTL | [SKILL.md](.agents/skills/agent-memory-tiers/SKILL.md) |
+| `human-in-the-loop-gates` | Risk-tiered code checkpoints and diff previews before irreversible actions | [SKILL.md](.agents/skills/human-in-the-loop-gates/SKILL.md) |
+| `deterministic-replay-trace` | Prompt/model/tool/cost span tracing for deterministic AI bug replay | [SKILL.md](.agents/skills/deterministic-replay-trace/SKILL.md) |
+| `rag-chunking-strategy` | Heading/AST/table-aware chunking with stable IDs and parent links | [SKILL.md](.agents/skills/rag-chunking-strategy/SKILL.md) |
+| `hybrid-retrieval-rerank` | Metadata pre-filter + dense + BM25 + RRF + cross-encoder reranking | [SKILL.md](.agents/skills/hybrid-retrieval-rerank/SKILL.md) |
+| `embedding-index-hygiene` | Pins model/dimensions, dedupes hashes, and cleans stale/deleted vectors | [SKILL.md](.agents/skills/embedding-index-hygiene/SKILL.md) |
+| `citation-grounding-rag` | Chunk-level `[C#]` citations, abstention on missing context, and claim checks | [SKILL.md](.agents/skills/citation-grounding-rag/SKILL.md) |
+| `query-rewrite-routing` | Multi-turn coreference resolution, filter extraction, and retrieval routing | [SKILL.md](.agents/skills/query-rewrite-routing/SKILL.md) |
+| `llm-eval-harness` | Golden datasets, deterministic graders, calibrated LLM judges, and CI gates | [SKILL.md](.agents/skills/llm-eval-harness/SKILL.md) |
+| `eval-contamination-guard` | Prevents train/eval leakage, near-duplicates, and prompt overfitting | [SKILL.md](.agents/skills/eval-contamination-guard/SKILL.md) |
+| `ai-hallucination-redteam` | Tests unanswerable questions, false premises, fake entities, and conflicts | [SKILL.md](.agents/skills/ai-hallucination-redteam/SKILL.md) |
+| `prompt-injection-defense` | Privilege separation, untrusted data isolation, and tool/URL allowlists | [SKILL.md](.agents/skills/prompt-injection-defense/SKILL.md) |
+| `pii-secret-redaction-ai` | Scrubs PII and keys before external LLM calls, traces, and training sets | [SKILL.md](.agents/skills/pii-secret-redaction-ai/SKILL.md) |
+| `synthetic-dataset-curation` | Seeded, deduplicated, execution-verified, and human-audited AI datasets | [SKILL.md](.agents/skills/synthetic-dataset-curation/SKILL.md) |
+| `fine-tuning-preflight` | Verifies decoded tokens, `-100` loss masking, sequence lengths, and smoke runs | [SKILL.md](.agents/skills/fine-tuning-preflight/SKILL.md) |
+| `inference-latency-cost` | Prompt prefix caching, exact caching, token caps, and parallel tool/RAG calls | [SKILL.md](.agents/skills/inference-latency-cost/SKILL.md) |
+| `streaming-ux-resilience` | End-to-end stream abort propagation, partial JSON buffering, and recovery | [SKILL.md](.agents/skills/streaming-ux-resilience/SKILL.md) |
+| `multimodal-pipeline-guard` | Pre-validates MIME/size/pages, EXIF/resizing, OCR fallbacks, and illegible inputs | [SKILL.md](.agents/skills/multimodal-pipeline-guard/SKILL.md) |
+
 ---
 
 ## Quick Install
@@ -84,13 +112,13 @@ universal-ai-skills init . --claude
 ```
 
 Available CLI commands:
-- `universal-ai-skills list` — List all 40 skills
+- `universal-ai-skills list` — List all skills
 - `universal-ai-skills init [dir] [--claude] [--dry-run]` — Copy `.agents/skills` and `AGENTS.md` into a project
 - `universal-ai-skills global-antigravity` — Register skills globally in `~/.gemini/config/skills.json`
 
 ### Option 2: Download from GitHub Releases
 
-Download `universal-ai-skills-v1.0.0.zip` or `universal-ai-skills-v1.0.0.tar.gz` from [Releases](https://github.com/subratsahu3/universal-ai-skills/releases) and extract into your repository root.
+Download `universal-ai-skills-v1.1.0.zip` or `universal-ai-skills-v1.1.0.tar.gz` from [Releases](https://github.com/subratsahu3/universal-ai-skills/releases) and extract into your repository root.
 
 ### Option 3: Install from git clone
 
@@ -114,7 +142,7 @@ Clone this repository, then run:
 .\scripts\install.ps1 -GlobalAntigravity
 ```
 
-This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 40 skills automatically.
+This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 64 skills automatically.
 
 ### Option 5: Use with Claude Code, Codex, Cursor, OpenCode, or Local LLMs
 

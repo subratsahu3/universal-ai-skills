@@ -9,10 +9,14 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const SOURCE_SKILLS = path.join(REPO_ROOT, ".agents", "skills");
 const PKG = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
 
+function getSkillCount() {
+  return fs.readdirSync(SOURCE_SKILLS, { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+}
+
 function printHelp() {
   process.stdout.write(`universal-ai-skills v${PKG.version}
 
-Install and manage 40 model-agnostic AI coding skills.
+Install and manage ${getSkillCount()} model-agnostic AI coding & AI engineering skills.
 
 Usage:
   universal-ai-skills list [--json]
@@ -102,9 +106,10 @@ function initProject(args) {
   const agentsDest = path.join(target, ".agents", "skills");
   const claudeDest = path.join(target, ".claude", "skills");
   if (dryRun) {
-    process.stdout.write(`[dry-run] Would install 40 skills into ${agentsDest}\n`);
+    const count = getSkillCount();
+    process.stdout.write(`[dry-run] Would install ${count} skills into ${agentsDest}\n`);
     if (includeClaude) {
-      process.stdout.write(`[dry-run] Would mirror 40 skills into ${claudeDest}\n`);
+      process.stdout.write(`[dry-run] Would mirror ${count} skills into ${claudeDest}\n`);
     }
     return;
   }

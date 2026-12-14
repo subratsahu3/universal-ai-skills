@@ -1,7 +1,7 @@
 {
   "name": "@subratsahu3/universal-ai-skills",
-  "version": "1.0.0",
-  "description": "40 model-agnostic AI coding skills (memory, grounding, debugging, security, testing, verification) for Gemini, Claude, Codex, Cursor, and local LLMs.",
+  "version": "1.1.0",
+  "description": "64 model-agnostic AI coding and AI engineering skills (memory, grounding, RAG, evals, agents, security, testing, verification) for Gemini, Claude, Codex, Cursor, and local LLMs.",
   "license": "MIT",
   "author": "Subrat Sahu",
   "homepage": "https://github.com/subratsahu3/universal-ai-skills#readme",
@@ -23,7 +23,9 @@
     "claude-code",
     "codex",
     "cursor",
-    "opencode"
+    "opencode",
+    "rag",
+    "llm-evals"
   ],
   "engines": {
     "node": ">=18"
