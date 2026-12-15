@@ -1,10 +1,10 @@
-# Universal AI Skills (64 Model-Agnostic Skills)
+# Universal AI Skills (114 Model-Agnostic Skills)
 
-A zero-fluff collection of **64 agent skills** designed both to fix the real failure modes of AI coding models (memory/context loss, hallucinated symbols, edit-fail loops, OS shell mistakes, unverified "done" claims) **and** to guide engineers building production AI systems (prompts, structured outputs, agents, RAG, evals, fine-tuning, security, and inference). Works across **Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs**.
+A zero-fluff collection of **114 agent skills** covering AI coding reliability (memory, grounding, debugging, testing), AI/LLM engineering (prompts, agents, RAG, evals, fine-tuning, inference), and **50 defensive cybersecurity skills** (AppSec, cryptography, IAM, Kubernetes/containers, detection engineering, incident response, privacy, and AI defense). Works across **Gemini, Claude, GPT/Codex, Cursor, OpenCode, and local LLMs**.
 
 ---
 
-## Skills Catalog (64)
+## Skills Catalog (114)
 
 ### 1. Memory, Context & Anti-Hallucination (7)
 | Skill | What It Solves | File |
@@ -98,6 +98,80 @@ A zero-fluff collection of **64 agent skills** designed both to fix the real fai
 | `streaming-ux-resilience` | End-to-end stream abort propagation, partial JSON buffering, and recovery | [SKILL.md](.agents/skills/streaming-ux-resilience/SKILL.md) |
 | `multimodal-pipeline-guard` | Pre-validates MIME/size/pages, EXIF/resizing, OCR fallbacks, and illegible inputs | [SKILL.md](.agents/skills/multimodal-pipeline-guard/SKILL.md) |
 
+### 8. Defensive Cybersecurity: AppSec & APIs (10)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `owasp-code-review` | Defensive source-code review for access control, injection, and misconfig | [SKILL.md](.agents/skills/owasp-code-review/SKILL.md) |
+| `authn-session-hardening` | Argon2id password hashing, MFA, session rotation, and `HttpOnly`/`SameSite` cookies | [SKILL.md](.agents/skills/authn-session-hardening/SKILL.md) |
+| `oauth-oidc-jwt-defense` | Strict JWT `alg`/`iss`/`aud` checks, PKCE (`S256`), `state`, and `nonce` | [SKILL.md](.agents/skills/oauth-oidc-jwt-defense/SKILL.md) |
+| `rbac-abac-authz-guard` | Server-side tenant isolation, object-level ownership, and mass-assignment blocks | [SKILL.md](.agents/skills/rbac-abac-authz-guard/SKILL.md) |
+| `csrf-cors-csp-hardening` | Strict CORS allowlists, CSRF tokens/Origin checks, CSP nonces, and HSTS | [SKILL.md](.agents/skills/csrf-cors-csp-hardening/SKILL.md) |
+| `ssrf-egress-defense` | Outbound URL allowlists, internal/metadata IP blocks, and DNS-rebinding protection | [SKILL.md](.agents/skills/ssrf-egress-defense/SKILL.md) |
+| `file-upload-sandbox` | Magic-byte checks, UUID keys, canonicalized download paths, and archive caps | [SKILL.md](.agents/skills/file-upload-sandbox/SKILL.md) |
+| `deserialization-xxe-guard` | Eliminates unsafe binary deserialization, unrestricted YAML, and XML DTDs | [SKILL.md](.agents/skills/deserialization-xxe-guard/SKILL.md) |
+| `rate-limit-abuse-shield` | Layered IP/account/route rate limiting, atomic counters, and `429 Retry-After` | [SKILL.md](.agents/skills/rate-limit-abuse-shield/SKILL.md) |
+| `graphql-grpc-hardening` | Query depth/cost limits, prod introspection off, per-resolver auth, mTLS gRPC | [SKILL.md](.agents/skills/graphql-grpc-hardening/SKILL.md) |
+
+### 9. Defensive Cybersecurity: Crypto, Secrets & Supply Chain (8)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `crypto-hygiene-check` | Enforces AEAD ciphers, CSPRNGs, unique nonces, and constant-time comparisons | [SKILL.md](.agents/skills/crypto-hygiene-check/SKILL.md) |
+| `tls-cert-pinning-guard` | Enforces TLS 1.2+/1.3 and removes insecure SSL verification bypass flags | [SKILL.md](.agents/skills/tls-cert-pinning-guard/SKILL.md) |
+| `secrets-lifecycle-vault` | Short-lived OIDC/STS federation, vault injection, rotation, and log masking | [SKILL.md](.agents/skills/secrets-lifecycle-vault/SKILL.md) |
+| `git-secret-prevention` | `.gitignore` baselines, pre-commit secret scanning, and exposure remediation | [SKILL.md](.agents/skills/git-secret-prevention/SKILL.md) |
+| `sbom-provenance-audit` | CycloneDX/SPDX SBOMs, frozen lockfiles, and dependency-confusion defense | [SKILL.md](.agents/skills/sbom-provenance-audit/SKILL.md) |
+| `cicd-pipeline-hardening` | Least-privilege CI tokens, pinned action SHAs, and safe PR workflow triggers | [SKILL.md](.agents/skills/cicd-pipeline-hardening/SKILL.md) |
+| `artifact-signing-verify` | SHA-256 checksums, release signing/provenance, and verify-before-execute | [SKILL.md](.agents/skills/artifact-signing-verify/SKILL.md) |
+| `third-party-sdk-isolation` | SRI hashes, sandboxed iframes, restricted vendor keys, and CSP allowlists | [SKILL.md](.agents/skills/third-party-sdk-isolation/SKILL.md) |
+
+### 10. Defensive Cybersecurity: Cloud, Containers & Infrastructure (9)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `cloud-iam-least-priv` | Eliminates wildcard IAM `*` actions/resources and enforces MFA & conditions | [SKILL.md](.agents/skills/cloud-iam-least-priv/SKILL.md) |
+| `container-dockerfile-hardening` | Pinned slim/distroless bases, multi-stage builds, non-root `USER`, `--cap-drop` | [SKILL.md](.agents/skills/container-dockerfile-hardening/SKILL.md) |
+| `kubernetes-pod-security` | Non-root read-only pods, seccomp, default-deny `NetworkPolicy`, scoped RBAC | [SKILL.md](.agents/skills/kubernetes-pod-security/SKILL.md) |
+| `iac-security-review` | Audits Terraform/Bicep/CFN for public buckets, `0.0.0.0/0` admin ports, unencrypted disks | [SKILL.md](.agents/skills/iac-security-review/SKILL.md) |
+| `network-segmentation-firewall` | Default-deny firewalls, private datastore subnets, mTLS, and egress filtering | [SKILL.md](.agents/skills/network-segmentation-firewall/SKILL.md) |
+| `os-host-hardening` | Minimal listening services, SSH key-only auth, host firewalls, patch baselines | [SKILL.md](.agents/skills/os-host-hardening/SKILL.md) |
+| `database-security-hardening` | Least-privilege DB roles, `verify-full` TLS, KMS encryption, RLS, audit logs | [SKILL.md](.agents/skills/database-security-hardening/SKILL.md) |
+| `webhook-signature-verify` | Raw-body HMAC verification, constant-time compare, and timestamp replay checks | [SKILL.md](.agents/skills/webhook-signature-verify/SKILL.md) |
+| `dns-email-domain-defense` | Configures SPF, DKIM, DMARC (`p=reject`), CAA, and DNSSEC defensively | [SKILL.md](.agents/skills/dns-email-domain-defense/SKILL.md) |
+
+### 11. Defensive Cybersecurity: Detection & SOC Operations (8)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `threat-modeling-stride` | Maps assets, trust boundaries, threat categories, and concrete mitigations | [SKILL.md](.agents/skills/threat-modeling-stride/SKILL.md) |
+| `detection-rule-design` | Designs behavioral, low-noise detection rules with actionable triage context | [SKILL.md](.agents/skills/detection-rule-design/SKILL.md) |
+| `siem-log-normalization` | Normalizes security audit schemas (UTC, actor, action, outcome) off-host | [SKILL.md](.agents/skills/siem-log-normalization/SKILL.md) |
+| `alert-triage-playbook` | Structured signal validation, blast-radius pivoting, containment, and escalation | [SKILL.md](.agents/skills/alert-triage-playbook/SKILL.md) |
+| `anomaly-baseline-tuning` | Tunes behavioral auth/API/egress baselines to surface real anomalies cleanly | [SKILL.md](.agents/skills/anomaly-baseline-tuning/SKILL.md) |
+| `threat-intel-enrichment` | Validates IOC feeds with TTL expiration and critical infrastructure allowlists | [SKILL.md](.agents/skills/threat-intel-enrichment/SKILL.md) |
+| `honeypot-canary-tokens` | Deploys zero-noise decoy credentials/endpoints for early unauthorized-access alerts | [SKILL.md](.agents/skills/honeypot-canary-tokens/SKILL.md) |
+| `audit-trail-tamper-proof` | Append-only WORM storage, separation of duties, NTP UTC sync, and log hashing | [SKILL.md](.agents/skills/audit-trail-tamper-proof/SKILL.md) |
+
+### 12. Defensive Cybersecurity: Incident Response & Resilience (8)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `incident-containment-triage` | Evidence-preserving isolation, session/key revocation, and timestamped logs | [SKILL.md](.agents/skills/incident-containment-triage/SKILL.md) |
+| `evidence-preservation-chain` | Read-only forensic copies, SHA-256 hashing at capture, and access controls | [SKILL.md](.agents/skills/evidence-preservation-chain/SKILL.md) |
+| `malware-triage-static` | Offline sandboxed static inspection of suspicious scripts, hashes, and headers | [SKILL.md](.agents/skills/malware-triage-static/SKILL.md) |
+| `ransomware-backup-resilience` | 3-2-1-1-0 immutable offline backups with isolated credentials and restore drills | [SKILL.md](.agents/skills/ransomware-backup-resilience/SKILL.md) |
+| `credential-compromise-response` | Immediate revocation/rotation, session invalidation, and exposure-window audit | [SKILL.md](.agents/skills/credential-compromise-response/SKILL.md) |
+| `post-incident-root-cause` | Blameless timelines, control-gap analysis, and verifiable hardening fixes | [SKILL.md](.agents/skills/post-incident-root-cause/SKILL.md) |
+| `ddos-availability-defense` | Edge caching, strict timeouts, ReDoS caps, load shedding, and async queues | [SKILL.md](.agents/skills/ddos-availability-defense/SKILL.md) |
+| `vulnerability-patch-triage` | Prioritizes patches by reachability, exposure, compensating controls, and tests | [SKILL.md](.agents/skills/vulnerability-patch-triage/SKILL.md) |
+
+### 13. Defensive Cybersecurity: Privacy & AI Defense (7)
+| Skill | What It Protects | File |
+| :--- | :--- | :--- |
+| `privacy-by-design-review` | Data minimization, purpose limitation, TTL retention, and cascading user deletion | [SKILL.md](.agents/skills/privacy-by-design-review/SKILL.md) |
+| `pii-data-classification` | Sensitivity tiers (Public/Internal/Confidential/Restricted) and sync boundaries | [SKILL.md](.agents/skills/pii-data-classification/SKILL.md) |
+| `ai-output-safety-filter` | Post-generation secret/PII leak scanning, link validation, and SQL/action checks | [SKILL.md](.agents/skills/ai-output-safety-filter/SKILL.md) |
+| `ai-model-supply-chain` | Prefers `safetensors`/GGUF over `pickle`, pins hashes, `trust_remote_code=False` | [SKILL.md](.agents/skills/ai-model-supply-chain/SKILL.md) |
+| `rag-tenant-acl-isolation` | Injects verified tenant/principal ACLs inside vector/BM25 queries and caches | [SKILL.md](.agents/skills/rag-tenant-acl-isolation/SKILL.md) |
+| `agent-sandbox-isolation` | Ephemeral non-root, resource-capped, secret-free, egress-restricted sandboxes | [SKILL.md](.agents/skills/agent-sandbox-isolation/SKILL.md) |
+| `security-regression-gates` | Required CI SAST, secret scanning, lockfile audits, and security unit tests | [SKILL.md](.agents/skills/security-regression-gates/SKILL.md) |
+
 ---
 
 ## Quick Install
@@ -118,7 +192,7 @@ Available CLI commands:
 
 ### Option 2: Download from GitHub Releases
 
-Download `universal-ai-skills-v1.1.0.zip` or `universal-ai-skills-v1.1.0.tar.gz` from [Releases](https://github.com/subratsahu3/universal-ai-skills/releases) and extract into your repository root.
+Download `universal-ai-skills-v1.2.0.zip` or `universal-ai-skills-v1.2.0.tar.gz` from [Releases](https://github.com/subratsahu3/universal-ai-skills/releases) and extract into your repository root.
 
 ### Option 3: Install from git clone
 
@@ -142,7 +216,7 @@ Clone this repository, then run:
 .\scripts\install.ps1 -GlobalAntigravity
 ```
 
-This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 64 skills automatically.
+This adds the cloned `.agents/skills` directory to `~/.gemini/config/skills.json` so every workspace can load all 114 skills automatically.
 
 ### Option 5: Use with Claude Code, Codex, Cursor, OpenCode, or Local LLMs
 
